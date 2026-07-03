@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HFV Regionalauswahl – Adidas Sammelbestellung</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --g:#00A651;--gd:#007A3D;--gl:#E6F7EE;--black:#0D0D0D;--gray:#6B7280;--gray-light:#F3F4F6;--border:#E5E7EB;--red:#DC2626; }
+  body { font-family:'Inter',system-ui,sans-serif;background:#ECEEF1;min-height:100vh;padding-bottom:60px;color:var(--black);-webkit-font-smoothing:antialiased; }
+  header { background:var(--black);padding:28px 20px 0;text-align:center; }
+  .hbadge { display:inline-flex;align-items:center;gap:6px;background:rgba(0,166,81,.15);border:1px solid rgba(0,166,81,.3);color:#00D45F;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:14px; }
+  header h1 { color:white;font-size:22px;font-weight:900;letter-spacing:-0.5px;line-height:1.2; }
+  header h1 span { color:var(--g); }
+  .desc-box { background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;margin:14px 0 0;text-align:left;color:#D1D5DB;font-size:13px;line-height:1.7; }
+  .desc-box strong { color:white; }
+  .price-row { display:flex;justify-content:space-between;font-size:12px;color:#9CA3AF;margin-top:4px; }
+  .tabs { display:flex;gap:3px;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;margin-top:16px; }
+  .tab { flex:1;padding:10px;text-align:center;font-weight:700;font-size:13px;border-radius:9px;border:none;cursor:pointer;font-family:inherit;transition:all .2s;color:#9CA3AF;background:transparent; }
+  .tab.active { background:white;color:var(--black);box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .header-line { height:3px;background:linear-gradient(90deg,var(--g),#00E86A);margin-top:16px; }
+  .wrap { max-width:580px;margin:0 auto;padding:0 16px; }
+  .card { background:white;border-radius:18px;padding:22px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04); }
+  .sec-title { font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--gd);margin-bottom:16px;display:flex;align-items:center;gap:8px; }
+  .sec-title::after { content:'';flex:1;height:1px;background:var(--gl); }
+  label { display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#374151; }
+  select, input[type=text], input[type=password] { width:100%;padding:13px 15px;border:1.5px solid var(--border);border-radius:11px;font-size:15px;font-family:inherit;outline:none;background:var(--gray-light);transition:border-color .2s;color:var(--black);appearance:none;-webkit-appearance:none; }
+  select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-color:var(--gray-light);padding-right:40px; }
+  select:focus, input:focus { border-color:var(--g);background:white; }
+  .radio-group { display:flex;gap:10px; }
+  .radio-opt { flex:1;position:relative; }
+  .radio-opt input[type=radio] { position:absolute;opacity:0;width:0;height:0; }
+  .radio-lbl { display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;border:1.5px solid var(--border);border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;background:var(--gray-light);color:var(--gray);transition:all .2s; }
+  .radio-opt input:checked + .radio-lbl { border-color:var(--g);background:var(--gl);color:var(--gd); }
+  .radio-dot { width:16px;height:16px;border-radius:50%;border:2px solid var(--border);background:white;display:inline-block;transition:all .2s;flex-shrink:0; }
+  .radio-opt input:checked + .radio-lbl .radio-dot { border-color:var(--g);background:var(--g); }
+  .size-section { margin-top:12px;background:var(--gl);border-radius:12px;padding:14px; }
+  .size-cat-label { font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gd);margin-bottom:8px;margin-top:10px; }
+  .size-cat-label:first-child { margin-top:0; }
+  .size-chips { display:flex;flex-wrap:wrap;gap:6px; }
+  .size-chip { padding:6px 13px;border-radius:20px;border:1.5px solid var(--g);background:white;font-size:13px;font-weight:600;cursor:pointer;color:var(--gd);transition:all .15px;user-select:none; }
+  .size-chip.on { background:var(--g);color:white; }
+  .price-hint { font-size:12px;color:var(--gray);margin-top:8px; }
+  .price-hint span { color:var(--gd);font-weight:700; }
+  .btn-main { width:100%;padding:16px;background:var(--g);color:white;border:none;border-radius:13px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:18px;transition:background .2s; }
+  .btn-main:active { background:var(--gd); }
+  .btn-main:disabled { background:#9CA3AF;cursor:not-allowed; }
+  .btn-dark { width:100%;padding:13px;background:var(--black);color:white;border:none;border-radius:13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:8px; }
+  .err { color:var(--red);font-size:13px;margin-top:7px;display:none; }
+  .err.show { display:block; }
+  .success-card { background:var(--gl);border:1.5px solid var(--g);border-radius:18px;padding:30px 20px;text-align:center;margin-top:14px; }
+  .hint { font-size:12px;color:var(--gray);text-align:center;margin-top:14px;line-height:1.6; }
+  .stat-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px; }
+  .stat-box { background:var(--gray-light);border-radius:12px;padding:14px;text-align:center; }
+  .stat-num { font-size:26px;font-weight:900;color:var(--gd);line-height:1; }
+  .stat-lbl { font-size:10px;font-weight:600;color:var(--gray);margin-top:4px;text-transform:uppercase;letter-spacing:.5px; }
+  .size-summary { display:flex;flex-wrap:wrap;gap:6px;margin-top:8px; }
+  .size-tag { background:var(--g);color:white;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700; }
+  .team-header { font-size:13px;font-weight:800;color:white;background:var(--gd);padding:8px 14px;border-radius:9px;margin:14px 0 6px;letter-spacing:.5px;text-transform:uppercase; }
+  .order-row { display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #F9FAFB; }
+  .order-row:last-child { border-bottom:none; }
+  .order-name { font-size:14px;font-weight:700; }
+  .order-items { font-size:12px;color:#374151;margin-top:4px;line-height:1.6; }
+  .del-btn { background:none;border:1.5px solid #FCA5A5;color:var(--red);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0; }
+  .empty { color:var(--gray);font-size:14px;text-align:center;padding:20px 0; }
+  .btn-row { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px; }
+  .btn-export { padding:12px;background:white;border:1.5px solid var(--border);border-radius:11px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div style="max-width:580px;margin:0 auto">
+    <div class="hbadge">⚽ HFV Regionalauswahl</div>
+    <h1>Adidas <span>Sammel</span>bestellung</h1>
+    <div class="desc-box">
+      <p>Bitte füllt das Formular vollständig aus.</p>
+      <p style="margin-top:8px">Aufgrund der aktuellen Liefersituation hat der Hessische Fußballverband empfohlen, die Bestellung auf <strong>zwei Artikel</strong> zu begrenzen.</p>
+      <p style="margin-top:10px"><strong>1. adidas Tiro 26 League Kurzarm-Shirt</strong></p>
+      <div class="price-row"><span>Kindergröße (116–164)</span><span>11,50 €</span></div>
+      <div class="price-row"><span>Frauengröße (XS–XL)</span><span>14,50 €</span></div>
+      <p style="margin-top:10px"><strong>2. Entrada 26 Trainingsoberteil (Langarm)</strong></p>
+      <div class="price-row"><span>Kindergröße (116–164)</span><span>11,50 €</span></div>
+      <div class="price-row"><span>Frauengröße (XS–XL)</span><span>23,00 €</span></div>
+      <p style="margin-top:10px;font-size:12px;color:#9CA3AF">⚠️ Aufgrund der aktuellen Liefersituation kann es zu längeren Lieferzeiten kommen. Die Bestellung wird gesammelt und an den HFV weitergeleitet. Erst nach dessen Rückmeldung wird die endgültige Bestellung ausgelöst.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" onclick="switchTab('order')">📋 Bestellung</button>
+      <button class="tab" onclick="switchTab('admin')">🔐 Admin</button>
+    </div>
+  </div>
+  <div class="header-line"></div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzNxjjFZ8MTpvzkYITztt14YbmVHjNk7__Pqii5faSc19LF-ldwOjpt-Q-69kg9h1xM/exec';
+const ADMIN_PIN='1234';
+const TEAMS=['U11','U12','U14'];
+const KIDS=['116','128','140','152','164'];
+const WOMEN=['XS','S','M','L','XL'];
+const ALL=[...KIDS,...WOMEN];
+
+let tab='order', unlocked=false, orders=[], form=initForm();
+
+function initForm(){ return {team:'',name:'',shirt:null,shirtSize:'',long:null,longSize:'',notes:''}; }
+
+// ── API ──────────────────────────────────────────────────────
+async function apiPost(data){
+  const res=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)});
+  if(!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+async function apiFetch(){
+  const res=await fetch(SCRIPT_URL);
+  if(!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+async function apiDelete(id){
+  await fetch(SCRIPT_URL+'?action=delete&id='+encodeURIComponent(id));
+}
+
+// ── UI ───────────────────────────────────────────────────────
+function switchTab(t){tab=t;document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',(i===0&&t==='order')||(i===1&&t==='admin')));render();}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function render(){document.getElementById('app').innerHTML=tab==='order'?renderOrder():renderAdmin();}
+
+// ── ORDER ────────────────────────────────────────────────────
+function renderOrder(){
+  if(form._done) return `<div class="success-card"><div style="font-size:52px;margin-bottom:12px">🎉</div><div style="font-size:20px;font-weight:800;color:var(--gd);margin-bottom:8px">Bestellung gespeichert!</div><div style="font-size:14px;color:#374151;line-height:1.6">Deine Bestellung wurde erfolgreich eingetragen.<br>Danke!</div><button class="btn-dark" style="margin-top:20px" onclick="resetForm()">➕ Weitere Bestellung</button></div>`;
+
+  const shirtSizes=form.shirt==='ja'?`<div class="size-section"><div class="size-cat-label">👧 Kindergröße</div><div class="size-chips">${KIDS.map(s=>`<div class="size-chip${form.shirtSize===s?' on':''}" onclick="setSz('shirt','${s}')">${s}</div>`).join('')}</div><div class="size-cat-label" style="margin-top:10px">👩 Frauengröße</div><div class="size-chips">${WOMEN.map(s=>`<div class="size-chip${form.shirtSize===s?' on':''}" onclick="setSz('shirt','${s}')">${s}</div>`).join('')}</div>${form.shirtSize?`<div class="price-hint">Preis: <span>${KIDS.includes(form.shirtSize)?'11,50 €':'14,50 €'}</span></div>`:''}</div>`:'';
+
+  const longSizes=form.long==='ja'?`<div class="size-section"><div class="size-cat-label">👧 Kindergröße</div><div class="size-chips">${KIDS.map(s=>`<div class="size-chip${form.longSize===s?' on':''}" onclick="setSz('long','${s}')">${s}</div>`).join('')}</div><div class="size-cat-label" style="margin-top:10px">👩 Frauengröße</div><div class="size-chips">${WOMEN.map(s=>`<div class="size-chip${form.longSize===s?' on':''}" onclick="setSz('long','${s}')">${s}</div>`).join('')}</div>${form.longSize?`<div class="price-hint">Preis: <span>${KIDS.includes(form.longSize)?'11,50 €':'23,00 €'}</span></div>`:''}</div>`:'';
+
+  return `
+    <div class="card">
+      <div class="sec-title">⚽ Mannschaft</div>
+      <label>Regionalauswahl *</label>
+      <select id="f-team" onchange="form.team=this.value">
+        <option value="">– bitte wählen –</option>
+        ${TEAMS.map(t=>`<option value="${t}"${form.team===t?' selected':''}>${t}</option>`).join('')}
+      </select>
+      <div class="err" id="err-team">Bitte Mannschaft auswählen.</div>
+    </div>
+    <div class="card">
+      <div class="sec-title">👤 Spielerin</div>
+      <label>Vor- und Nachname *</label>
+      <input type="text" id="f-name" value="${esc(form.name)}" oninput="form.name=this.value" placeholder="z.B. Anna Müller">
+      <div class="err" id="err-name">Bitte Namen eingeben.</div>
+    </div>
+    <div class="card">
+      <div class="sec-title">👕 Tiro 26 Kurzarm-Shirt</div>
+      <label>Möchtest du ein Kurzarm-Shirt bestellen? *</label>
+      <div class="radio-group">
+        <div class="radio-opt"><input type="radio" name="shirt" id="shirt-ja" ${form.shirt==='ja'?'checked':''} onchange="setRadio('shirt','ja')"><label class="radio-lbl" for="shirt-ja"><span class="radio-dot"></span>Ja</label></div>
+        <div class="radio-opt"><input type="radio" name="shirt" id="shirt-nein" ${form.shirt==='nein'?'checked':''} onchange="setRadio('shirt','nein')"><label class="radio-lbl" for="shirt-nein"><span class="radio-dot"></span>Nein</label></div>
+      </div>
+      ${shirtSizes}
+      <div class="err" id="err-shirt">Bitte Ja oder Nein auswählen.</div>
+      <div class="err" id="err-shirt-size">Bitte Größe auswählen.</div>
+    </div>
+    <div class="card">
+      <div class="sec-title">🧤 Entrada 26 Langarm</div>
+      <label>Möchtest du ein Langarm-Trainingsoberteil bestellen? *</label>
+      <div class="radio-group">
+        <div class="radio-opt"><input type="radio" name="long" id="long-ja" ${form.long==='ja'?'checked':''} onchange="setRadio('long','ja')"><label class="radio-lbl" for="long-ja"><span class="radio-dot"></span>Ja</label></div>
+        <div class="radio-opt"><input type="radio" name="long" id="long-nein" ${form.long==='nein'?'checked':''} onchange="setRadio('long','nein')"><label class="radio-lbl" for="long-nein"><span class="radio-dot"></span>Nein</label></div>
+      </div>
+      ${longSizes}
+      <div class="err" id="err-long">Bitte Ja oder Nein auswählen.</div>
+      <div class="err" id="err-long-size">Bitte Größe auswählen.</div>
+    </div>
+    <div class="card">
+      <div class="sec-title">📝 Anmerkung</div>
+      <input type="text" id="f-notes" value="${esc(form.notes)}" oninput="form.notes=this.value" placeholder="Optional – besondere Wünsche …">
+    </div>
+    <button class="btn-main" id="submit-btn" onclick="submitOrder()">✅ Bestellung absenden</button>
+    <p class="hint">Wird direkt in Google Sheets gespeichert. Kein WhatsApp nötig.</p>`;
+}
+
+function setRadio(field,val){
+  if(field==='shirt'){form.shirt=val;if(val==='nein')form.shirtSize='';}
+  else{form.long=val;if(val==='nein')form.longSize='';}
+  render();
+}
+function setSz(field,size){ if(field==='shirt')form.shirtSize=size; else form.longSize=size; render(); }
+function resetForm(){ form=initForm(); render(); }
+
+async function submitOrder(){
+  const fi=document.getElementById('f-name'); if(fi) form.name=fi.value.trim();
+  const ft=document.getElementById('f-team'); if(ft) form.team=ft.value;
+  const fn=document.getElementById('f-notes'); if(fn) form.notes=fn.value.trim();
+
+  let ok=true;
+  const se=(id,show)=>{const e=document.getElementById(id);if(e)e.classList.toggle('show',show);};
+  if(!form.team){se('err-team',true);ok=false;}else se('err-team',false);
+  if(!form.name){se('err-name',true);ok=false;}else se('err-name',false);
+  if(!form.shirt){se('err-shirt',true);ok=false;}else se('err-shirt',false);
+  if(form.shirt==='ja'&&!form.shirtSize){se('err-shirt-size',true);ok=false;}else se('err-shirt-size',false);
+  if(!form.long){se('err-long',true);ok=false;}else se('err-long',false);
+  if(form.long==='ja'&&!form.longSize){se('err-long-size',true);ok=false;}else se('err-long-size',false);
+  if(!ok){window.scrollTo({top:0,behavior:'smooth'});return;}
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){btn.disabled=true;btn.textContent='⏳ Wird gespeichert …';}
+
+  let price=0;
+  if(form.shirt==='ja') price+=KIDS.includes(form.shirtSize)?11.50:14.50;
+  if(form.long==='ja') price+=KIDS.includes(form.longSize)?11.50:23.00;
+
+  const payload={team:form.team,name:form.name,shirt:form.shirt==='ja',shirt_size:form.shirtSize||'',longsleeve:form.long==='ja',longsleeve_size:form.longSize||'',notes:form.notes||'',total_price:price};
+
+  try{
+    await apiPost(payload);
+    form._done=true; render();
+  }catch(e){
+    alert('Fehler beim Speichern: '+e.message);
+    if(btn){btn.disabled=false;btn.textContent='✅ Bestellung absenden';}
+  }
+}
+
+// ── ADMIN ────────────────────────────────────────────────────
+function renderAdmin(){
+  if(!unlocked) return `<div class="card"><div class="sec-title">🔐 Admin-Zugang</div><label>PIN eingeben</label><input type="password" id="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter')checkPin()"><div class="err" id="err-pin">Falscher PIN.</div><button class="btn-main" onclick="checkPin()">🔓 Entsperren</button><p class="hint">Nur für Trainer / Trainerin</p></div>`;
+  if(orders._loading) return `<div style="text-align:center;padding:40px;color:var(--gray)">⏳ Lädt …</div>`;
+
+  const arr=Array.isArray(orders)?orders:[];
+  const shirts=arr.filter(o=>o['Kurzarm']===true||o['Kurzarm']==='Ja'||o['Kurzarm']==='TRUE');
+  const longs=arr.filter(o=>o['Langarm']===true||o['Langarm']==='Ja'||o['Langarm']==='TRUE');
+  const totalPrice=arr.reduce((s,o)=>s+parseFloat(o['Preis (€)']||0),0);
+
+  const shirtSizes={}, longSizes={};
+  shirts.forEach(o=>{const sz=o['Größe Kurzarm'];if(sz)shirtSizes[sz]=(shirtSizes[sz]||0)+1;});
+  longs.forEach(o=>{const sz=o['Größe Langarm'];if(sz)longSizes[sz]=(longSizes[sz]||0)+1;});
+  const szTags=obj=>ALL.filter(s=>obj[s]).map(s=>`<div class="size-tag">${s}: ${obj[s]}×</div>`).join('');
+
+  const byTeam={};
+  TEAMS.forEach(t=>{byTeam[t]=arr.filter(o=>o['Mannschaft']===t).sort((a,b)=>a['Name'].localeCompare(b['Name'],'de'));});
+
+  const teamHTML=TEAMS.map(t=>{
+    const rows=byTeam[t];
+    if(!rows.length) return `<div class="team-header">${t} – keine Bestellungen</div>`;
+    return `<div class="team-header">${t} (${rows.length})</div>${rows.map(o=>`
+      <div class="order-row">
+        <div style="flex:1">
+          <div class="order-name">${esc(o['Name'])}</div>
+          <div class="order-items">
+            ${(o['Kurzarm']==='Ja'||o['Kurzarm']===true||o['Kurzarm']==='TRUE')?`👕 Kurzarm – Gr. ${o['Größe Kurzarm']}`:``}
+            ${(o['Kurzarm']==='Ja'||o['Kurzarm']===true)&&(o['Langarm']==='Ja'||o['Langarm']===true)?'<br>':''}
+            ${(o['Langarm']==='Ja'||o['Langarm']===true||o['Langarm']==='TRUE')?`🧤 Langarm – Gr. ${o['Größe Langarm']}`:``}
+          </div>
+          ${o['Anmerkung']?`<div style="font-size:11px;color:var(--gray);margin-top:2px">📝 ${esc(o['Anmerkung'])}</div>`:''}
+        </div>
+        <button class="del-btn" onclick="deleteOrder('${esc(o['ID'])}')">🗑️</button>
+      </div>`).join('')}`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="sec-title">📊 Übersicht</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-num">${arr.length}</div><div class="stat-lbl">Bestellungen</div></div>
+        <div class="stat-box"><div class="stat-num">${totalPrice.toFixed(2).replace('.',',')} €</div><div class="stat-lbl">Gesamtbetrag</div></div>
+        <div class="stat-box"><div class="stat-num">${shirts.length}</div><div class="stat-lbl">Kurzarm-Shirts</div></div>
+        <div class="stat-box"><div class="stat-num">${longs.length}</div><div class="stat-lbl">Langarm-Shirts</div></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div style="font-size:12px;font-weight:700;color:var(--gd);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">👕 Kurzarm nach Größe</div>
+        <div class="size-summary">${szTags(shirtSizes)||'<span style="font-size:13px;color:var(--gray)">–</span>'}</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--gd);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">🧤 Langarm nach Größe</div>
+        <div class="size-summary">${szTags(longSizes)||'<span style="font-size:13px;color:var(--gray)">–</span>'}</div>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn-export" onclick="exportXLSX()">📥 Excel (.xlsx)</button>
+        <button class="btn-export" onclick="exportCSV()">📄 CSV</button>
+      </div>
+      <button class="btn-dark" onclick="loadOrders()">🔄 Aktualisieren</button>
+    </div>
+    <div class="card">
+      <div class="sec-title">👥 Bestellungen nach Mannschaft</div>
+      ${arr.length===0?'<p class="empty">Noch keine Bestellungen.</p>':teamHTML}
+    </div>`;
+}
+
+function checkPin(){const v=document.getElementById('pin-input')?.value;if(v===ADMIN_PIN){unlocked=true;loadOrders();}else{const e=document.getElementById('err-pin');if(e)e.classList.add('show');}}
+async function loadOrders(){orders={_loading:true};render();try{orders=await apiFetch();}catch(e){orders=[];alert('Fehler: '+e.message);}render();}
+async function deleteOrder(id){if(!confirm('Bestellung wirklich löschen?'))return;try{await apiDelete(id);await loadOrders();}catch(e){alert('Fehler: '+e.message);}}
+
+function getRows(){
+  return (Array.isArray(orders)?orders:[]).map(o=>({'Mannschaft':o['Mannschaft']||'','Name':o['Name']||'','Kurzarm-Shirt':o['Kurzarm']||'','Größe Kurzarm':o['Größe Kurzarm']||'','Langarm-Shirt':o['Langarm']||'','Größe Langarm':o['Größe Langarm']||'','Preis (€)':o['Preis (€)']||0,'Anmerkung':o['Anmerkung']||'','Datum':o['Zeitstempel']||''}));
+}
+function exportXLSX(){const ws=XLSX.utils.json_to_sheet(getRows());const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Bestellungen');XLSX.writeFile(wb,'HFV_Sammelbestellung.xlsx');}
+function exportCSV(){const rows=getRows();if(!rows.length){alert('Keine Daten.');return;}const keys=Object.keys(rows[0]);const csv=[keys.join(';'),...rows.map(r=>keys.map(k=>'"'+(r[k]||'').toString().replace(/"/g,'""')+'"').join(';'))].join('\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HFV_Sammelbestellung.csv';a.click();}
+
+render();
+</script>
+</body>
+</html>
